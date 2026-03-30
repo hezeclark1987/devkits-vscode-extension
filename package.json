@@ -1,0 +1,171 @@
+{
+  "name": "devkits-extension",
+  "displayName": "DevKits - Developer Tools",
+  "description": "Free collection of 13+ essential developer tools",
+  "version": "1.0.0",
+  "publisher": "hezeclark",
+  "engines": {
+    "vscode": "^1.98.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "developer tools",
+    "json",
+    "base64",
+    "jwt",
+    "uuid",
+    "regex",
+    "devkits"
+  ],
+  "activationEvents": [
+    "onCommand:devkitsExtension.formatJSON",
+    "onCommand:devkitsExtension.base64Encode",
+    "onCommand:devkitsExtension.base64Decode",
+    "onCommand:devkitsExtension.jwtDecode",
+    "onCommand:devkitsExtension.uuidGenerate",
+    "onCommand:devkitsExtension.regexTest",
+    "onView:devkitsSidebar"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "devkitsExtension.formatJSON",
+        "title": "DevKits: Format JSON"
+      },
+      {
+        "command": "devkitsExtension.base64Encode",
+        "title": "DevKits: Base64 Encode"
+      },
+      {
+        "command": "devkitsExtension.base64Decode",
+        "title": "DevKits: Base64 Decode"
+      },
+      {
+        "command": "devkitsExtension.jwtDecode",
+        "title": "DevKits: JWT Decode"
+      },
+      {
+        "command": "devkitsExtension.uuidGenerate",
+        "title": "DevKits: Generate UUID"
+      },
+      {
+        "command": "devkitsExtension.regexTest",
+        "title": "DevKits: Test Regular Expression"
+      },
+      {
+        "command": "devkitsExtension.openFullTools",
+        "title": "DevKits: Open Full Tools Panel"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "when": "editorHasSelection",
+          "command": "devkitsExtension.formatJSON",
+          "group": "DevKits@1"
+        },
+        {
+          "when": "editorHasSelection",
+          "command": "devkitsExtension.base64Encode",
+          "group": "DevKits@2"
+        },
+        {
+          "when": "editorHasSelection",
+          "command": "devkitsExtension.base64Decode",
+          "group": "DevKits@3"
+        },
+        {
+          "when": "editorHasSelection",
+          "command": "devkitsExtension.jwtDecode",
+          "group": "DevKits@4"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "devkitsExtension.formatJSON",
+        "key": "ctrl+shift+j",
+        "mac": "cmd+shift+j",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "devkitsExtension.base64Encode",
+        "key": "ctrl+shift+b",
+        "mac": "cmd+shift+b",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "devkitsExtension.base64Decode",
+        "key": "ctrl+shift+d",
+        "mac": "cmd+shift+d",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "devkitsExtension.jwtDecode",
+        "key": "ctrl+shift+w",
+        "mac": "cmd+shift+w",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "devkitsExtension.uuidGenerate",
+        "key": "ctrl+shift+u",
+        "mac": "cmd+shift+u",
+        "when": "editorTextFocus"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "devkits-sidebar",
+          "title": "DevKits",
+          "icon": "icons/devkits-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "devkits-sidebar": [
+        {
+          "type": "webview",
+          "id": "devkitsSidebar",
+          "name": "DevKits Tools",
+          "icon": "icons/devkits-icon.svg",
+          "contextualTitle": "DevKits"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hezeclark1987/devkits-vscode-extension"
+  },
+  "homepage": "https://aiforeverthing.com",
+  "icon": "icons/devkits-icon.png",
+  "badges": [
+    {
+      "url": "https://img.shields.io/badge/Free-100%25-green",
+      "href": "https://aiforeverthing.com",
+      "description": "100% Free"
+    }
+  ],
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.13.10",
+    "@typescript-eslint/eslint-plugin": "^8.26.1",
+    "@typescript-eslint/parser": "^8.26.1",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.4.1",
+    "eslint": "^9.22.0",
+    "typescript": "^5.8.2"
+  }
+}
